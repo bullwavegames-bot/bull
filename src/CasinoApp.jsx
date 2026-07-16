@@ -144,6 +144,28 @@ export default function CasinoApp() {
     }
   };
 
+  // Daily Spin integration: the feature lives outside this component and
+  // can't call setBalance/setBetHistory directly, so it dispatches this
+  // event instead. Writing straight to localStorage would get silently
+  // overwritten the next time this component's own balance/betHistory
+  // state saves itself, so credits must land in real state here.
+  useEffect(() => {
+    function handleDailySpinCredit(e) {
+      const amount = Number(e.detail?.amount) || 0;
+      if (amount <= 0) return;
+      setBalance(b => +(b + amount).toFixed(2));
+      setBetHistory(prev => {
+        const newHistory = [{ game: 'Daily Spin', win: true, net: amount, ts: Date.now() }, ...prev];
+        if (newHistory.length > 150) newHistory.length = 150;
+        return newHistory;
+      });
+      setBalancePulse(true);
+      setTimeout(() => setBalancePulse(false), 700);
+    }
+    window.addEventListener('bw:daily-spin-credit', handleDailySpinCredit);
+    return () => window.removeEventListener('bw:daily-spin-credit', handleDailySpinCredit);
+  }, []);
+
   const flashOutcome = (gameKey, win, text) => {
     setOutcomes(prev => ({
       ...prev,
@@ -485,14 +507,6 @@ export default function CasinoApp() {
               <path d="M8 3h8" />
             </svg>
             Live Casino
-          </div>
-          <div className="side-sep"></div>
-          <div className={`side-item ${currentView === 'roulette' ? 'active' : ''}`} onClick={() => showGame('roulette')}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="2" />
-            </svg>
-            Roulette
           </div>
         </aside>
 

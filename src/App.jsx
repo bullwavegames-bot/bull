@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import SplashScreen from './SplashScreen';
 import AuthPage from './AuthPage';
 import CasinoApp from './CasinoApp';
+import DailySpinOverlay from './features/daily-spin/DailySpinOverlay';
 import { getCurrentUser as fetchCurrentUser } from './auth';
 import './splash.css';
 
@@ -52,5 +53,10 @@ export default function App() {
     return <AuthPage mode="login" />;
   }
 
-  return <CasinoApp />;
+  return (
+    <>
+      <CasinoApp />
+      <DailySpinOverlay user={user} />
+    </>
+  );
 }
