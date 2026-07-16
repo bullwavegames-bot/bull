@@ -1,0 +1,59 @@
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #0b1f2a;
+
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.splash-logo {
+  width: 260px;
+
+  opacity: 0;
+  transform: scale(0.65);
+
+  animation: bullwavePop 1s
+    cubic-bezier(0.34, 1.56, 0.64, 1)
+    forwards;
+
+  filter:
+    drop-shadow(0 0 12px rgba(240, 185, 52, 0.35))
+    drop-shadow(0 0 30px rgba(240, 185, 52, 0.15));
+}
+
+.splash-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-exit .splash-logo {
+  transform: scale(1.12);
+  opacity: 0;
+  transition:
+    transform 0.45s ease,
+    opacity 0.35s ease;
+}
+
+@keyframes bullwavePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
